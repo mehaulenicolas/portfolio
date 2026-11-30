@@ -90,55 +90,65 @@ const competences = [
   },
 ];
 
-// Projets (AP & stages). `techs` sert aussi au filtrage.
+// Projets : chaque entrée peut avoir un statut "encours" ou "avenir".
+// Les langages sont affichés sous forme de vignettes colorées (comme les compétences).
 const projets = [
   {
-    titre: "Site e-commerce — AP",
-    desc: "Boutique en ligne avec panier, gestion de produits et back-office d'administration. Projet d'Atelier Professionnel.",
-    techs: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/votre-pseudo/ecommerce-ap",
-    accent: "135deg, #c8794e, #a85f38",
-    label: "E-COM",
+    titre: "Contact",
+    desc: "Création d'une application de bureau où chaque utilisateur peut être enregistré avec son nom, prénom et numéro de téléphone, et retrouvé à partir de ces informations.",
+    techs: [{ name: "C#", label: "C#", color: "#1e8a4e" }],
+    status: "encours",
+    github: "https://github.com/mehaulenicolas",
   },
   {
-    titre: "Application de gestion — Stage",
-    desc: "Outil interne de suivi des demandes clients avec tableau de bord, export CSV et gestion des utilisateurs.",
-    techs: ["C#", ".NET", "SQL", "UML"],
-    github: "https://github.com/votre-pseudo/gestion-stage",
-    accent: "135deg, #b56a3c, #8c4f2d",
-    label: "GESTION",
+    titre: "Nolark",
+    desc: "Un site vitrine de présentation de casques de motos, avec respect du RGPD.",
+    techs: [
+      { name: "HTML", label: "H5", color: "#e44d26" },
+      { name: "CSS", label: "CSS", color: "#2a6db0" },
+      { name: "JavaScript", label: "JS", color: "#c9a00e" },
+      { name: "MySQL", label: "My", color: "#4479a1" },
+    ],
+    status: "encours",
+    github: "https://github.com/mehaulenicolas",
   },
   {
-    titre: "Portfolio — Site personnel",
-    desc: "Ce même site : one-page responsive en HTML/CSS/JS vanilla, avec navigation fluide et animations légères.",
-    techs: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/votre-pseudo/portfolio",
-    accent: "135deg, #c8794e, #b56a3c",
-    label: "PORTFOLIO",
+    titre: "Le site de mon client",
+    desc: "Découverte de WordPress à travers un site réalisé pour un client.",
+    techs: [
+      { name: "WordPress", label: "WP", color: "#21759b" },
+      { name: "MySQL", label: "My", color: "#4479a1" },
+    ],
+    status: "encours",
+    github: "https://github.com/mehaulenicolas",
   },
   {
-    titre: "Gestion de bibliothèque — AP",
-    desc: "Application Java de gestion d'une bibliothèque : emprunts, retours, recherche d'ouvrages et statistiques.",
-    techs: ["Java", "SQL", "UML", "MySQL"],
-    github: "https://github.com/votre-pseudo/bibliotheque-ap",
-    accent: "135deg, #a85f38, #8c4f2d",
-    label: "BIBLIO",
+    titre: "Projet à venir",
+    desc: "À définir.",
+    techs: [],
+    status: "avenir",
+    github: null,
   },
   {
-    titre: "API REST — Mini-réseau social",
-    desc: "API REST en Node.js/Express : authentification, publications, likes et fil de feed. Documentation incluse.",
-    techs: ["JavaScript", "Node.js", "SQL", "PostgreSQL"],
-    github: "https://github.com/votre-pseudo/api-social",
-    accent: "135deg, #c8794e, #b56a3c",
-    label: "API",
+    titre: "Projet à venir",
+    desc: "À définir.",
+    techs: [],
+    status: "avenir",
+    github: null,
   },
   {
-    titre: "Tableau de bord — Veille",
-    desc: "Mini dashboard qui agrège les tendances GitHub via leur API publique et affiche les dépôts émergents.",
-    techs: ["JavaScript", "HTML", "CSS", "Node.js"],
-    github: "https://github.com/votre-pseudo/dashboard-veille",
-    accent: "135deg, #b56a3c, #c8794e",
-    label: "DASH",
+    titre: "Projet à venir",
+    desc: "À définir.",
+    techs: [],
+    status: "avenir",
+    github: null,
+  },
+  {
+    titre: "Projet de stage",
+    desc: "Projet réalisé durant mon stage de 5 semaines. Langage à définir.",
+    techs: [{ name: "Inconnu", label: "?", color: "#8b8d93" }],
+    status: "avenir",
+    github: null,
   },
 ];
 
@@ -207,46 +217,52 @@ function renderSkills() {
     .join("");
 }
 
-// Rendu des cartes de projets + génération des filtres.
+// Rendu des cartes de projets.
 function renderProjects() {
   const grid = document.getElementById("projectsGrid");
-  const filters = document.getElementById("projectFilters");
-  if (!grid || !filters) return;
+  if (!grid) return;
 
-  // Calcule la liste unique de technologies pour les filtres.
-  const allTechs = [...new Set(projets.flatMap((p) => p.techs))].sort();
+  const statusLabels = {
+    encours: "En cours",
+    avenir: "À venir",
+  };
 
-  // Boutons de filtre (dont "Tous").
-  filters.innerHTML =
-    `<button class="filter-btn active" data-filter="all">Tous</button>` +
-    allTechs
-      .map((t) => `<button class="filter-btn" data-filter="${t}">${t}</button>`)
-      .join("");
-
-  // Cartes de projets.
   grid.innerHTML = projets
     .map(
-      (p, i) => `
-      <article class="project-card reveal" data-techs="${p.techs.join(",")}"
-               data-delay="${i % 3}" style="animation-delay:${(i % 3) * 0.08}s">
-        <div class="project-thumb" style="background:linear-gradient(${p.accent})">
-          <span class="thumb-label">${p.label}</span>
-        </div>
-        <div class="project-body">
-          <h3>${p.titre}</h3>
-          <p>${p.desc}</p>
-          <div class="project-tags">
-            ${p.techs.map((t) => `<span class="badge">${t}</span>`).join("")}
-          </div>
-          <a class="project-link" href="${p.github}" target="_blank" rel="noopener">
-            ${githubIcon} Voir le code
-          </a>
-        </div>
-      </article>`
+      (p, i) => {
+        const isAvenir = p.status === "avenir";
+        const techHTML =
+          p.techs.length > 0
+            ? p.techs
+                .map(
+                  (t) => `
+              <div class="tech-vignette">
+                <div class="tech-tile" style="background:${t.color}">
+                  <span>${t.label}</span>
+                </div>
+                <span class="tech-name">${t.name}</span>
+              </div>`
+                )
+                .join("")
+            : `<div class="tech-unknown"><span>?</span></div>`;
+
+        const githubHTML = p.github
+          ? `<a class="project-link" href="${p.github}" target="_blank" rel="noopener">
+               ${githubIcon} Voir le code
+             </a>`
+          : "";
+
+        return `
+      <article class="project-card reveal${isAvenir ? " avenir" : ""}" data-delay="${i % 3}">
+        <div class="project-status status-${p.status}">${statusLabels[p.status]}</div>
+        <h3 class="project-title">${p.titre}</h3>
+        <p class="project-desc">${p.desc}</p>
+        <div class="tech-vignettes">${techHTML}</div>
+        ${githubHTML}
+      </article>`;
+      }
     )
     .join("");
-
-  setupProjectFilters();
 }
 
 /* 3. NAVIGATION ----------------------------------------------------- */
@@ -303,29 +319,7 @@ function setupScrollNav() {
   onScroll();
 }
 
-/* 4. FILTRES DE PROJETS -------------------------------------------- */
-
-function setupProjectFilters() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".project-card");
-  if (!filterBtns.length) return;
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      const filter = btn.dataset.filter;
-      cards.forEach((card) => {
-        const techs = (card.dataset.techs || "").split(",");
-        const show = filter === "all" || techs.includes(filter);
-        card.classList.toggle("hide", !show);
-      });
-    });
-  });
-}
-
-/* 5. FORMULAIRE DE CONTACT ----------------------------------------- */
+/* 4. FORMULAIRE DE CONTACT ----------------------------------------- */
 
 
 

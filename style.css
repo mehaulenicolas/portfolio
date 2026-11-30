@@ -503,71 +503,112 @@ p { margin: 0 0 1em; }
 .badge strong { font-weight: 600; }
 
 /* 9. PROJETS -------------------------------------------------------- */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-.filter-btn {
-  border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--ink-soft);
-  padding: 0.45rem 1rem;
-  border-radius: var(--r-pill);
-  font-size: 0.88rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all var(--t-fast);
-}
-.filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta-d); }
-.filter-btn.active {
-  background: var(--terracotta);
-  color: #fff;
-  border-color: var(--terracotta);
-}
-
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }
 .project-card {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  overflow: hidden;
+  padding: 1.5rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  transition: transform var(--t-med), box-shadow var(--t-med), opacity var(--t-med);
-}
-.project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-.project-card.hide { display: none; }
-
-.project-thumb {
-  aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, var(--terracotta), var(--copper));
+  transition: transform var(--t-med), box-shadow var(--t-med);
   position: relative;
-  display: grid;
-  place-items: center;
-  color: rgba(255,255,255,0.95);
-  overflow: hidden;
 }
-.project-thumb svg { width: 100%; height: 100%; }
-.project-thumb .thumb-label {
-  position: absolute;
+.project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.project-card.avenir { border-style: dashed; background: var(--cream); }
+.project-card.avenir .project-title,
+.project-card.avenir .project-desc { opacity: 0.7; }
+
+/* Pastille de statut */
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 1.1rem;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.25);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--r-pill);
+  margin-bottom: 0.8rem;
 }
-.project-body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
-.project-body h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
-.project-body p { color: var(--ink-soft); font-size: 0.93rem; flex: 1; }
-.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0; }
-.project-tags .badge { font-size: 0.76rem; padding: 0.25rem 0.6rem; }
+.status-encours {
+  background: rgba(79, 138, 107, 0.12);
+  color: var(--success);
+}
+.status-encours::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  margin-right: 0.4rem;
+  animation: pulse-green 1.8s infinite;
+}
+@keyframes pulse-green {
+  0%   { box-shadow: 0 0 0 0 rgba(79,138,107,0.5); }
+  70%  { box-shadow: 0 0 0 7px rgba(79,138,107,0); }
+  100% { box-shadow: 0 0 0 0 rgba(79,138,107,0); }
+}
+.status-avenir {
+  background: rgba(139, 141, 147, 0.12);
+  color: var(--ink-muted);
+}
+
+.project-title { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.project-desc {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  margin: 0 0 1.1rem;
+  flex: 1;
+}
+
+/* Vignettes de technologies dans les cartes de projet */
+.project-card .tech-vignettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.project-card .tech-vignette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.project-card .tech-tile {
+  width: 42px; height: 42px;
+  border-radius: 11px;
+  display: grid; place-items: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(47,48,51,0.12);
+  transition: transform var(--t-fast);
+}
+.project-card .tech-vignette:hover .tech-tile { transform: translateY(-2px) scale(1.05); }
+.project-card .tech-name { font-size: 0.72rem; color: var(--ink-soft); font-weight: 500; }
+
+/* Vignette "inconnu" pour les projets à venir */
+.tech-unknown {
+  width: 42px; height: 42px;
+  border-radius: 11px;
+  display: grid; place-items: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+  background: var(--cream-2);
+  border: 1px dashed var(--ink-muted);
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;
