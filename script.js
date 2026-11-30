@@ -18,31 +18,24 @@
 // Parcours : diplômes et stages, du plus récent au plus ancien.
 const parcours = [
   {
-    date: "2025 — 2026",
+    date: "2026 - aujourd'hui",
     titre: "BTS SIO — option SLAM",
-    org: "Lycée [Nom], [Ville]",
+    org: "CNED",
     desc: "Spécialisation Solutions Logicielles et Applications Métier : conception, développement, tests et maintenance d'applications.",
     tag: "Diplôme en cours",
   },
   {
-    date: "Été 2025",
-    titre: "Stage développeur·euse web",
-    org: "[Entreprise], [Ville]",
-    desc: "Développement d'une interface d'administration interne en PHP/MySQL et intégration de maquettes responsive.",
-    tag: "Stage — 6 semaines",
-  },
-  {
-    date: "2024 — 2025",
-    titre: "BTS SIO — 1ère année (SIO)",
-    org: "Lycée [Nom], [Ville]",
-    desc: "Bases du développement, algorithmique, bases de données, environnements de travail et bonnes pratiques de versionning.",
-    tag: "Formation",
+    date: "Juillet 2026 - aujourd'hui",
+    titre: "Poste d'employé polyvalent dans la restuaration rapide",
+    org: "Macdonald's - Outreau",
+    desc: "Développement de ma capacité à m'intégrer dans une équipe, à gérer le stress et à savoir anticiper et prendre des décisions rapidement.",
+    tag: "Métier",
   },
   {
     date: "2024",
-    titre: "Baccalauréat — [Spécialité]",
-    org: "[Lycée], [Ville]",
-    desc: "Obtention du baccalauréat avec spécialités en lien avec les sciences et technologies numériques.",
+    titre: "Baccalauréat — Général",
+    org: "Nazareth-Haffreingue - Boulogne-Sur-Mer",
+    desc: "Obtention du baccalauréat général",
     tag: "Diplôme",
   },
 ];
