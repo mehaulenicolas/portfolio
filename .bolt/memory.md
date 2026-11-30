@@ -16,7 +16,8 @@
 
 - Warm elegant palette: off-white/cream background, anthracite gray text, terracotta or copper accents.
 - One-page layout with smooth in-page navigation.
-- Hero: left side (name, title, tagline, CTA to projects), right side (circular/rounded profile photo placeholder).
+- Hero: left side (name, title, tagline, CTA to projects, stage-search callout), right side (circular/rounded profile photo placeholder).
+- Hero callout: small sober box right-aligned in hero text column on desktop, left-aligned on mobile; contains a terracotta "Recherche de stage" pill with a soft pulsing dot, followed by availability text.
 - Vertical ergonomic timeline for parcours (diplomas + internships).
 - Skill cards grouped by category (Web Dev, App Dev, Databases, Tools & Project Management) with visual badges.
 - Filterable project grid (filter by technology); each card: image, description, tech badges, GitHub link.
@@ -34,6 +35,7 @@
 - Project lives inside a Vite setup but uses plain static files; script tagged `type="module"` so Vite bundles cleanly without warnings (no actual imports used).
 - Ready to host on GitHub Pages (static output).
 - Build verified clean with no warnings.
+- Hero callout specifies a 5-week internship search between April and May 2026 ("avril – mai 2026"); user originally said "mai – avril" which was reversed chronologically — corrected to "avril – mai".
 
 ## Open questions & assumptions
 
@@ -41,3 +43,4 @@
 - User must supply their own profile photo and `cv.pdf` at project root.
 - Project descriptions, skill lists, timeline entries, and tech-watch articles are seeded examples to be completed with real content.
 - No backend specified — contact form is front-end validated only; deployment may need a form-handling service if real submissions are desired.
+- Exact internship dates (April–May 2026) should be confirmed by the user in case the period differs.
