@@ -101,26 +101,11 @@ const projets = [
     github: "https://github.com/mehaulenicolas",
   },
   {
-    titre: "Nolark",
-    desc: "Un site vitrine de présentation de casques de motos, avec respect du RGPD.",
-    techs: [
-      { name: "HTML", label: "H5", color: "#e44d26" },
-      { name: "CSS", label: "CSS", color: "#2a6db0" },
-      { name: "JavaScript", label: "JS", color: "#c9a00e" },
-      { name: "MySQL", label: "My", color: "#4479a1" },
-    ],
-    status: "encours",
-    github: "https://github.com/mehaulenicolas",
-  },
-  {
-    titre: "Le site de mon client",
-    desc: "Découverte de WordPress à travers un site réalisé pour un client.",
-    techs: [
-      { name: "WordPress", label: "WP", color: "#21759b" },
-      { name: "MySQL", label: "My", color: "#4479a1" },
-    ],
-    status: "encours",
-    github: "https://github.com/mehaulenicolas",
+    titre: "Projet à venir",
+    desc: "À définir.",
+    techs: [],
+    status: "avenir",
+    github: null,
   },
   {
     titre: "Projet à venir",
@@ -137,7 +122,7 @@ const projets = [
     github: null,
   },
   {
-    titre: "Projet à venir",
+    titre: "Projet de l'atelier 2",
     desc: "À définir.",
     techs: [],
     status: "avenir",
