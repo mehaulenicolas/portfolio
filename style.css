@@ -427,8 +427,8 @@ p { margin: 0 0 1em; }
 /* 8. COMPÉTENCES ---------------------------------------------------- */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
 }
 .skill-card {
   background: var(--white);
@@ -439,15 +439,55 @@ p { margin: 0 0 1em; }
   transition: transform var(--t-fast), box-shadow var(--t-fast);
 }
 .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.skill-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
 .skill-icon {
-  width: 44px; height: 44px;
-  border-radius: 12px;
+  width: 40px; height: 40px;
+  border-radius: 10px;
   display: grid; place-items: center;
+  flex-shrink: 0;
   background: linear-gradient(135deg, rgba(200,121,78,0.15), rgba(181,106,60,0.08));
   color: var(--terracotta-d);
-  margin-bottom: 1rem;
 }
-.skill-card h3 { margin-bottom: 0.9rem; }
+.skill-head h3 { margin: 0; font-size: 1.05rem; }
+/* Vignettes de technologies */
+.tech-vignettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.9rem 0.6rem;
+}
+.tech-vignette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+.tech-tile {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(47,48,51,0.12);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.tech-vignette:hover .tech-tile {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 6px 16px rgba(47,48,51,0.2);
+}
+.tech-name {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  line-height: 1.2;
+}
 .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .badge {
   font-size: 0.82rem;

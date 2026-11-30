@@ -41,26 +41,52 @@ const parcours = [
 ];
 
 // Compétences classées par catégories.
+// Compétences : chaque catégorie contient des vignettes (nom + couleur + libellé court).
 const competences = [
   {
-    categorie: "Développement Web",
-    icon: "web",
-    badges: ["HTML5", "CSS3", "JavaScript", "PHP", "Bootstrap"],
+    categorie: "Développement Web & Applications",
+    icon: "code",
+    items: [
+      { name: "C#",        label: "C#",  color: "#1e8a4e" },
+      { name: "Python",    label: "Py",  color: "#3776AB" },
+      { name: "Java",      label: "J",   color: "#e76f00" },
+      { name: "PHP",       label: "PHP", color: "#4a5d7a" },
+      { name: "HTML",      label: "H5",  color: "#e44d26" },
+      { name: "CSS",       label: "CSS", color: "#2a6db0" },
+      { name: "JavaScript",label: "JS",  color: "#c9a00e" },
+      { name: "SQL",       label: "SQL", color: "#336791" },
+    ],
   },
   {
-    categorie: "Développement Applicatif",
-    icon: "app",
-    badges: ["Java", "C#", ".NET", "Python", "UML"],
+    categorie: "Outils & Environnements",
+    icon: "tools",
+    items: [
+      { name: "Git & GitHub",  label: "Git", color: "#f05032" },
+      { name: "Visual Studio", label: "VS",  color: "#5290c3" },
+      { name: "Eclipse",       label: "Ec",  color: "#2c4f7c" },
+      { name: "VirtualBox",    label: "VB",  color: "#2a7ab0" },
+      { name: "WordPress",     label: "WP",  color: "#21759b" },
+      { name: "PyCharm",       label: "PyC", color: "#21c087" },
+      { name: "WampServer",    label: "WS",  color: "#ff6c00" },
+      { name: "NetBeans",      label: "NB",  color: "#1b6ac6" },
+    ],
   },
   {
     categorie: "Bases de données",
     icon: "db",
-    badges: ["SQL", "MySQL", "PostgreSQL", "Merise", "Schémas ER"],
+    items: [
+      { name: "MySQL",      label: "My", color: "#4479a1" },
+      { name: "PostgreSQL", label: "PG", color: "#336791" },
+      { name: "MongoDB",    label: "MG", color: "#47a248" },
+    ],
   },
   {
-    categorie: "Outils & Gestion de projet",
-    icon: "tools",
-    badges: ["Git", "GitHub", "Trello", "Agile / Scrum", "VS Code"],
+    categorie: "Méthodes de conception",
+    icon: "design",
+    items: [
+      { name: "Merise", label: "Me",  color: "#c8794e" },
+      { name: "UML",    label: "UML", color: "#b56a3c" },
+    ],
   },
 ];
 
@@ -120,10 +146,10 @@ const projets = [
 
 // Icônes SVG inline pour les cartes de compétences.
 const icons = {
-  web: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 8h20M6 21h12M12 18v3"/></svg>',
-  app: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>',
+  code: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>',
   db: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
   tools: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1 5.3 5.3l-9.8 9.8-5.3-5.3 9.8-9.8Z"/><path d="M13 8 9 12"/></svg>',
+  design: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a2 2 0 0 0 2 2h2"/><path d="M18 9v3a2 2 0 0 1-2 2h-2"/></svg>',
 };
 
 // GitHub icon (réutilisé pour les cartes de projets).
@@ -151,7 +177,7 @@ function renderParcours() {
     .join("");
 }
 
-// Rendu des cartes de compétences.
+// Rendu des cartes de compétences : chaque catégorie contient des vignettes illustrées.
 function renderSkills() {
   const grid = document.getElementById("skillsGrid");
   if (!grid) return;
@@ -159,10 +185,22 @@ function renderSkills() {
     .map(
       (c) => `
       <article class="skill-card reveal">
-        <div class="skill-icon">${icons[c.icon] || ""}</div>
-        <h3>${c.categorie}</h3>
-        <div class="badges">
-          ${c.badges.map((b) => `<span class="badge">${b}</span>`).join("")}
+        <div class="skill-head">
+          <div class="skill-icon">${icons[c.icon] || ""}</div>
+          <h3>${c.categorie}</h3>
+        </div>
+        <div class="tech-vignettes">
+          ${c.items
+            .map(
+              (t) => `
+            <div class="tech-vignette">
+              <div class="tech-tile" style="background:${t.color}">
+                <span>${t.label}</span>
+              </div>
+              <span class="tech-name">${t.name}</span>
+            </div>`
+            )
+            .join("")}
         </div>
       </article>`
     )
