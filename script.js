@@ -369,7 +369,6 @@ function init() {
   renderProjects();
   setupNavToggle();
   setupScrollNav();
-  setupContactForm();
   // Reveal après injection dynamique.
   requestAnimationFrame(setupReveal);
 }
