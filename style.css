@@ -258,12 +258,16 @@ p { margin: 0 0 1em; }
 .hero-lead { color: var(--ink-soft); max-width: 38ch; font-size: 1.1rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
 
-/* Encadré recherche de stage — sobre, aligné à droite du texte hero */
+/* Encadré recherche de stage — dans la colonne droite du hero */
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
 .internship-callout {
-  margin-top: 2rem;
-  margin-left: auto;
-  width: fit-content;
-  max-width: 320px;
+  width: 100%;
+  max-width: 300px;
   padding: 1rem 1.25rem;
   border: 1px solid var(--line);
   border-left: 3px solid var(--terracotta);
@@ -704,7 +708,7 @@ p { margin: 0 0 1em; }
 
   .hero-grid { grid-template-columns: 1fr; text-align: center; }
   .hero-text { order: 2; }
-  .hero-photo { order: 1; margin-bottom: 1rem; }
+  .hero-side { order: 1; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 1rem; }
   .hero-lead { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .internship-callout { margin-inline: auto; }
