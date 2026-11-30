@@ -123,9 +123,9 @@ const projets = [
   },
   {
     titre: "Projet de l'atelier 2",
-    desc: "À définir.",
-    techs: [],
-    status: "avenir",
+    desc: "Création d'une application de bureau en C#",
+    techs: [{ name: "C#", label: "C#", color: "#1e8a4e" }],
+    status: "encours",
     github: null,
   },
   {
