@@ -296,44 +296,7 @@ function setupProjectFilters() {
 
 /* 5. FORMULAIRE DE CONTACT ----------------------------------------- */
 
-function setupContactForm() {
-  const form = document.getElementById("contactForm");
-  const feedback = document.getElementById("formFeedback");
-  if (!form || !feedback) return;
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    feedback.className = "form-feedback";
-    feedback.textContent = "";
-
-    const name = form.name;
-    const email = form.email;
-    const message = form.message;
-
-    let valid = true;
-    [name, email, message].forEach((f) => {
-      const ok = f.value.trim().length > 0;
-      f.closest(".field").classList.toggle("invalid", !ok);
-      if (!ok) valid = false;
-    });
-
-    // Validation sommaire de l'email.
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-    email.closest(".field").classList.toggle("invalid", !emailOk);
-    if (!emailOk) valid = false;
-
-    if (!valid) {
-      feedback.classList.add("err");
-      feedback.textContent = "Merci de remplir tous les champs correctement.";
-      return;
-    }
-
-    // Pas de backend : on simule l'envoi.
-    feedback.classList.add("ok");
-    feedback.textContent = "Merci ! Votre message a été envoyé. Je vous répondrai bientôt.";
-    form.reset();
-  });
-}
 
 /* 6. ANIMATIONS AU SCROLL (reveal) --------------------------------- */
 
